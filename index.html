@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог домашних растений</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Каталог домашних растений</h1>
+
+    <div class="stats">
+      <div class="stat-box">
+        <p>Всего растений</p>
+        <h2 id="totalCount">0</h2>
+      </div>
+      <div class="stat-box urgent">
+        <p>Полить сегодня или просрочено</p>
+        <h2 id="needWaterCount">0</h2>
+      </div>
+      <div class="stat-box ok">
+        <p>Не требуют ухода</p>
+        <h2 id="okCount">0</h2>
+      </div>
+    </div>
+
+    <form id="plantForm" class="box form-grid">
+      <input type="hidden" id="plantId">
+      <input type="text" id="nameInput" placeholder="Название" required>
+      <input type="text" id="speciesInput" placeholder="Вид" required>
+      <input type="text" id="roomInput" placeholder="Комната" required>
+      <input type="date" id="dateInput" required>
+      <input type="text" id="intervalInput" placeholder="Интервал (дней)" required>
+      <select id="colorInput">
+        <option value="#4caf50">Зелёный</option>
+        <option value="#2196f3">Синий</option>
+        <option value="#ff9800">Оранжевый</option>
+        <option value="#e91e63">Красный</option>
+        <option value="#9c27b0">Фиолетовый</option>
+      </select>
+      <button type="submit" id="saveBtn" class="btn-green">Добавить</button>
+      <button type="button" id="cancelBtn" class="btn-gray hidden">Отмена</button>
+      <div id="errorText" class="error"></div>
+    </form>
+
+    <div class="box filters">
+      <input type="text" id="searchInput" placeholder="Поиск по названию...">
+      <select id="roomFilter">
+        <option value="all">Все комнаты</option>
+      </select>
+      <select id="statusFilter">
+        <option value="all">Все статусы</option>
+        <option value="today">Пора поливать сегодня</option>
+        <option value="overdue">Полив просрочен</option>
+        <option value="later">Полив позже</option>
+      </select>
+      <button type="button" id="resetBtn" class="btn-gray">Сбросить</button>
+    </div>
+
+    <div id="plantsList" class="cards"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
